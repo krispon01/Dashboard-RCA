@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Gestión Ambiental — Compromisos RCA 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0c1018; --paper:#f6f2ea; --cream:#ede8dc; --warm:#e2ddd2;
+  --forest:#1a3a28; --moss:#2d5a3d; --sage:#4a8c5c; --fern:#6ab580; --leaf:#9ed4a8;
+  --gold:#c4932a; --amber:#e8a82a; --rust:#c44a2a; --clay:#d4613a;
+  --steel:#2a4060; --slate:#3d5a7a; --sky:#6b9fc4; --mist:#9dbfd4;
+  --border:rgba(26,58,40,.1); --border-strong:rgba(26,58,40,.22);
+  --shadow:0 2px 20px rgba(12,16,24,.07); --shadow-lg:0 8px 40px rgba(12,16,24,.12);
+}
+body{font-family:'Syne',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.6;
+}
+
+/* ── HEADER ── */
+.header{
+  background:var(--forest);
+  display:grid;grid-template-columns:1fr auto;
+  align-items:stretch;min-height:86px;padding:0 2.5rem;
+  position:relative;overflow:hidden;
+}
+.header::after{content:'';position:absolute;right:0;top:0;bottom:0;width:35%;
+  background:linear-gradient(135deg,transparent 30%,rgba(106,181,128,.1));pointer-events:none}
+.h-left{display:flex;align-items:center;gap:1.2rem;padding:1.3rem 0}
+.h-emblem{
+  width:46px;height:46px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--sage),var(--fern));
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.h-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;color:#fff;letter-spacing:-.015em;line-height:1.2}
+.h-sub{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:.2rem;font-weight:500;letter-spacing:.04em}
+.h-right{display:flex;align-items:center;gap:2rem;padding:1.3rem 0 1.3rem 2rem;border-left:1px solid rgba(255,255,255,.07)}
+.h-meta{text-align:right}
+.h-meta-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.2rem}
+.h-meta-val{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:rgba(255,255,255,.65);font-weight:500}
+.h-badge{
+  background:rgba(106,181,128,.18);border:1px solid rgba(106,181,128,.3);
+  color:var(--fern);font-size:.67rem;font-weight:700;letter-spacing:.08em;
+  padding:.28rem .85rem;border-radius:4px;text-transform:uppercase;
+  display:flex;align-items:center;gap:.4rem;
+}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--fern);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* ── FILTER STRIP ── */
+.filter-strip{
+  background:rgba(26,58,40,.96);border-bottom:1px solid rgba(255,255,255,.06);
+  padding:.5rem 2.5rem;display:flex;align-items:center;gap:1rem;
+}
+.filter-label{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+.filter-chip{
+  font-size:.68rem;font-weight:700;padding:.25rem .75rem;border-radius:20px;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.filter-chip.active{background:var(--fern);color:var(--forest)}
+.filter-chip.inactive{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35)}
+.filter-divider{width:1px;height:16px;background:rgba(255,255,255,.08);margin:0 .25rem}
+.filter-note{font-size:.67rem;color:rgba(255,255,255,.3);font-weight:500;margin-left:auto;font-family:'IBM Plex Mono',monospace}
+
+/* ── MAIN ── */
+.main{padding:2rem 2.5rem;max-width:1680px;margin:0 auto}
+
+/* ── SECTION ── */
+.section-heading{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.2rem}
+.section-label{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;color:var(--forest);letter-spacing:-.02em}
+.section-rule{flex:1;height:1px;background:var(--border);align-self:center}
+.section-note{font-size:.65rem;font-weight:600;color:rgba(26,58,40,.38);letter-spacing:.05em;text-transform:uppercase}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:2rem}
+.kpi{
+  background:#fff;border:1px solid var(--border);border-radius:13px;
+  padding:1.25rem 1.4rem;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:13px 0 0 13px}
+.kpi-label{font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem;color:rgba(12,16,24,.42)}
+.kpi-number{font-family:'Fraunces',serif;font-size:2.3rem;font-weight:600;line-height:1;margin-bottom:.3rem;letter-spacing:-.03em}
+.kpi-sub{font-size:.68rem;color:rgba(12,16,24,.42);font-weight:500;line-height:1.4}
+.kpi-badge{
+  position:absolute;top:.9rem;right:1rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.63rem;font-weight:600;
+  padding:.15rem .45rem;border-radius:3px;
+}
+
+/* ── GRID LAYOUTS ── */
+.grid-main{display:grid;grid-template-columns:1.6fr 1fr;gap:1.2rem;margin-bottom:1.2rem}
+.grid-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;margin-bottom:1.2rem}
+.grid-two{display:grid;grid-template-columns:1.3fr 1fr;gap:1.2rem;margin-bottom:2rem}
+
+/* ── PANEL ── */
+.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.4rem;box-shadow:var(--shadow)}
+.panel-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.panel-title{font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--forest);display:flex;align-items:center;gap:.45rem}
+.ptdot{width:7px;height:7px;border-radius:50%}
+.panel-tag{font-family:'IBM Plex Mono',monospace;font-size:.63rem;color:rgba(26,58,40,.38);background:var(--cream);padding:.18rem .5rem;border-radius:3px;font-weight:500}
+
+/* ── RCA ROWS ── */
+.rca-list{display:flex;flex-direction:column;gap:.55rem}
+.rca-item{padding:.65rem .75rem;border-radius:9px;transition:background .15s;cursor:default}
+.rca-item:hover{background:var(--cream)}
+.rca-top{display:grid;grid-template-columns:130px 1fr 70px 70px;align-items:center;gap:.75rem;margin-bottom:.4rem}
+.rca-id{font-family:'IBM Plex Mono',monospace;font-size:.67rem;font-weight:500;color:var(--slate)}
+.rca-desc{font-size:.67rem;color:rgba(12,16,24,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rca-total{font-family:'IBM Plex Mono',monospace;font-size:.67rem;color:rgba(12,16,24,.4);text-align:right}
+.rca-pct{font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;text-align:right}
+.rca-bar-track{height:9px;background:var(--warm);border-radius:5px;overflow:hidden;display:flex;gap:1px}
+.rca-seg{height:100%;border-radius:3px;min-width:1px}
+
+/* ── DONUT ── */
+.donut-wrap{display:flex;align-items:center;gap:1.5rem}
+.ditem-list{flex:1;display:flex;flex-direction:column;gap:.55rem}
+.ditem{display:flex;align-items:center;gap:.55rem}
+.ditem-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ditem-lbl{font-size:.71rem;color:rgba(12,16,24,.6);flex:0 0 95px}
+.ditem-bar{flex:1;height:5px;background:var(--warm);border-radius:3px;overflow:hidden}
+.ditem-fill{height:100%;border-radius:3px}
+.ditem-val{font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;min-width:38px;text-align:right}
+
+/* ── HBAR ── */
+.hbar-list{display:flex;flex-direction:column;gap:.65rem}
+.hbar-row{display:flex;flex-direction:column;gap:.22rem}
+.hbar-top{display:flex;justify-content:space-between;align-items:baseline}
+.hbar-name{font-size:.7rem;font-weight:500;color:var(--ink)}
+.hbar-num{font-family:'IBM Plex Mono',monospace;font-size:.67rem;color:rgba(12,16,24,.4)}
+.hbar-track{height:7px;background:var(--warm);border-radius:4px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:4px}
+
+/* ── LEGEND ── */
+.legend{display:flex;gap:.9rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:.35rem;font-size:.65rem;font-weight:600;color:rgba(12,16,24,.45)}
+.leg-sw{width:9px;height:9px;border-radius:2px}
+
+/* ── PRIORIZACIÓN CELLS ── */
+.prio-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.prio-cell{border-radius:8px;padding:.7rem .4rem;text-align:center;border:1px solid transparent}
+.prio-num{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:600;line-height:1;margin-bottom:.1rem}
+.prio-lbl{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+
+/* ── FREQ BARS ── */
+.freq-wrap{display:flex;align-items:flex-end;gap:.6rem;height:90px;margin-top:.5rem}
+.freq-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.freq-bar{width:100%;border-radius:4px 4px 0 0}
+.freq-lbl{font-size:.6rem;font-weight:600;color:rgba(12,16,24,.42);text-align:center;letter-spacing:.02em}
+.freq-num{font-family:'IBM Plex Mono',monospace;font-size:.63rem;color:var(--ink);font-weight:500}
+
+/* ── % CUMPL HISTOGRAM ── */
+.hist-wrap{display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem}
+.hist-row{display:grid;grid-template-columns:55px 1fr 45px;align-items:center;gap:.5rem}
+.hist-label{font-family:'IBM Plex Mono',monospace;font-size:.67rem;color:rgba(12,16,24,.5);text-align:right}
+.hist-track{height:8px;background:var(--warm);border-radius:4px;overflow:hidden}
+.hist-fill{height:100%;border-radius:4px}
+.hist-count{font-family:'IBM Plex Mono',monospace;font-size:.67rem;color:rgba(12,16,24,.4)}
+
+/* ── CALENDAR / TIMELINE ── */
+.timeline{display:flex;flex-direction:column;gap:.5rem}
+.tl-item{display:flex;align-items:center;gap:.75rem;padding:.6rem .75rem;border-radius:8px;border:1px solid transparent;transition:background .15s}
+.tl-item:hover{background:var(--cream)}
+.tl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.tl-date{font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:600;color:var(--steel);min-width:80px}
+.tl-rca{font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--slate);min-width:80px}
+.tl-count{font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:700;margin-left:auto;padding:.1rem .45rem;border-radius:3px}
+.tl-desc{font-size:.68rem;color:rgba(12,16,24,.5);flex:1}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;font-size:.73rem}
+.data-table thead tr{border-bottom:2px solid var(--border-strong)}
+.data-table th{padding:.5rem .7rem;text-align:left;font-size:.63rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(26,58,40,.45);white-space:nowrap}
+.data-table td{padding:.55rem .7rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.data-table tbody tr:hover td{background:var(--cream)}
+.data-table tbody tr:last-child td{border-bottom:none}
+
+.pill{display:inline-flex;align-items:center;gap:.25rem;font-size:.63rem;font-weight:700;padding:.18rem .55rem;border-radius:3px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.pill-ok{background:rgba(74,140,92,.1);color:var(--moss);border:1px solid rgba(74,140,92,.2)}
+.pill-warn{background:rgba(232,168,42,.1);color:var(--gold);border:1px solid rgba(232,168,42,.2)}
+.pill-bad{background:rgba(196,74,42,.1);color:var(--rust);border:1px solid rgba(196,74,42,.2)}
+.pill-neutral{background:rgba(42,64,96,.07);color:var(--slate);border:1px solid rgba(42,64,96,.12)}
+
+/* ── INFO BOX ── */
+.info-box{background:rgba(26,58,40,.04);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;font-size:.7rem;color:rgba(12,16,24,.5);line-height:1.65}
+.info-box strong{color:var(--forest)}
+
+/* ── ALERT LIST ── */
+.alert-list{display:flex;flex-direction:column;gap:.6rem}
+.alert-card{display:flex;gap:.75rem;padding:.8rem 1rem;border-radius:9px;border:1px solid transparent;align-items:flex-start}
+.alert-card.ok{background:rgba(74,140,92,.05);border-color:rgba(74,140,92,.15)}
+.alert-card.warn{background:rgba(232,168,42,.05);border-color:rgba(232,168,42,.18)}
+.alert-card.info{background:rgba(42,64,96,.04);border-color:rgba(42,64,96,.1)}
+.alert-icon{font-size:1rem;flex-shrink:0;margin-top:.05rem}
+.alert-title{font-size:.72rem;font-weight:700;margin-bottom:.15rem}
+.alert-text{font-size:.68rem;color:rgba(12,16,24,.5);line-height:1.5}
+
+/* ── FOOTER ── */
+.footer{background:var(--forest);padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
+.footer-l{font-size:.67rem;color:rgba(255,255,255,.3);font-weight:500}
+.footer-r{font-family:'IBM Plex Mono',monospace;font-size:.64rem;color:rgba(255,255,255,.2)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.kpi{animation:fadeUp .45s ease both}
+.kpi:nth-child(1){animation-delay:.04s}.kpi:nth-child(2){animation-delay:.08s}
+.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.16s}
+.kpi:nth-child(5){animation-delay:.20s}
+.panel{animation:fadeUp .5s ease .28s both}
+
+@media(max-width:1280px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.grid-main,.grid-two{grid-template-columns:1fr}.grid-three{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.main{padding:1rem}.kpi-grid{grid-template-columns:1fr 1fr}.header{grid-template-columns:1fr}.h-right{display:none}.grid-three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="h-left">
+    <div class="h-emblem">🌿</div>
+    <div>
+      <div class="h-title">Dashboard Gestión Ambiental — Compromisos RCA</div>
+      <div class="h-sub">División El Teniente · Embalse Carén · CODELCO Chile · Filtro: Vencimientos 2025–2026</div>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="h-meta">
+      <div class="h-meta-label">Período</div>
+      <div class="h-meta-val">2025 – 2026</div>
+    </div>
+    <div class="h-meta">
+      <div class="h-meta-label">RCAs Activas</div>
+      <div class="h-meta-val">9 Resoluciones</div>
+    </div>
+    <div class="h-badge"><span class="pulse"></span>Enero 2026</div>
+  </div>
+</header>
+
+<!-- FILTER STRIP -->
+<div class="filter-strip">
+  <span class="filter-label">Filtro activo:</span>
+  <span class="filter-chip active">📅 Vencimiento 2025</span>
+  <span class="filter-chip active">📅 Vencimiento 2026</span>
+  <div class="filter-divider"></div>
+  <span class="filter-chip inactive">Históricas excluidas</span>
+  <span class="filter-note">422 de 8.528 compromisos · 9 RCAs con fecha de cumplimiento en período</span>
+</div>
+
+<main class="main">
+
+  <!-- ══ KPIs ══ -->
+  <div class="section-heading">
+    <span class="section-label">Indicadores del Período 2025–2026</span>
+    <span class="section-rule"></span>
+    <span class="section-note">Compromisos con vencimiento activo en el período</span>
+  </div>
+  <div class="kpi-grid">
+
+    <div class="kpi" style="--c:var(--sage)">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:13px 0 0 13px;background:var(--sage)"></div>
+      <div class="kpi-badge" style="background:rgba(74,140,92,.1);color:var(--moss)">9 RCAs</div>
+      <div class="kpi-label">Compromisos Período</div>
+      <div class="kpi-number" style="color:var(--forest)">422</div>
+      <div class="kpi-sub">396 en 2025 · 26 en 2026</div>
+    </div>
+
+    <div class="kpi">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:13px 0 0 13px;background:var(--fern)"></div>
+      <div class="kpi-badge" style="background:rgba(74,140,92,.1);color:var(--moss)">↑ Óptimo</div>
+      <div class="kpi-label">Estado Cumplimiento</div>
+      <div class="kpi-number" style="color:var(--moss)">98,3%</div>
+      <div class="kpi-sub">415 Cumple · 0 No Cumple · 7 No Aplica/Verif.</div>
+    </div>
+
+    <div class="kpi">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:13px 0 0 13px;background:var(--gold)"></div>
+      <div class="kpi-badge" style="background:rgba(196,147,42,.1);color:var(--gold)">Alerta</div>
+      <div class="kpi-label">% Cumpl. Promedio</div>
+      <div class="kpi-number" style="color:var(--gold)">90,0%</div>
+      <div class="kpi-sub">Mediana 100% · 186 compromisos bajo 100%</div>
+    </div>
+
+    <div class="kpi">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:13px 0 0 13px;background:var(--sky)"></div>
+      <div class="kpi-badge" style="background:rgba(107,159,196,.1);color:var(--sky)">Periódico</div>
+      <div class="kpi-label">Frecuencia Mensual</div>
+      <div class="kpi-number" style="color:var(--steel)">355</div>
+      <div class="kpi-sub">84,1% del total son compromisos mensuales</div>
+    </div>
+
+    <div class="kpi">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:13px 0 0 13px;background:var(--amber)"></div>
+      <div class="kpi-badge" style="background:rgba(232,168,42,.1);color:var(--amber)">SMA</div>
+      <div class="kpi-label">Reportables Autoridad</div>
+      <div class="kpi-number" style="color:var(--gold)">7</div>
+      <div class="kpi-sub">1,7% del período · Requieren reporte SMA</div>
+    </div>
+
+  </div>
+
+  <!-- ══ FILA PRINCIPAL ══ -->
+  <div class="section-heading">
+    <span class="section-label">Estado por RCA — Período 2025–2026</span>
+    <span class="section-rule"></span>
+    <span class="section-note">9 resoluciones con vencimientos activos</span>
+  </div>
+  <div class="grid-main">
+
+    <!-- Barras por RCA -->
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title"><span class="ptdot" style="background:var(--sage)"></span>Cumplimiento por Resolución</div>
+        <span class="panel-tag">422 compromisos totales</span>
+      </div>
+      <div class="rca-list">
+
+        <!-- 44/2021 -->
+        <div class="rca-item">
+          <div class="rca-top">
+            <div class="rca-id">RCA 44/2021</div>
+            <div class="rca-desc">7ª–9ª Etapas Peraltamiento Embalse</div>
+            <div class="rca-total">146 comp.</div>
+            <div class="rca-pct" style="color:var(--sage)">95,2%</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:95.2%;background:var(--sage)"></div>
+            <div class="rca-seg" style="width:4.8%;background:var(--warm)"></div>
+          </div>
+        </div>
+
+        <!-- 880/2008 -->
+        <div class="rca-item">
+          <div class="rca-top">
+            <div class="rca-id">RCA 880/2008</div>
+            <div class="rca-desc">Peraltamiento Embalse Carén (operación)</div>
+            <div class="rca-total">115 comp.</div>
+            <div class="rca-pct" style="color:var(--sage)">96,0%</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:96%;background:var(--sage)"></div>
+            <div class="rca-seg" style="width:4%;background:var(--warm)"></div>
+          </div>
+        </div>
+
+        <!-- 16/2021 -->
+        <div class="rca-item">
+          <div class="rca-top">
+            <div class="rca-id">RCA 16/2021</div>
+            <div class="rca-desc">Nuevo Campamento Carén</div>
+            <div class="rca-total">106 comp.</div>
+            <div class="rca-pct" style="color:var(--sage)">95,9%</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:95.9%;background:var(--fern)"></div>
+            <div class="rca-seg" style="width:4.1%;background:var(--warm)"></div>
+          </div>
+        </div>
+
+        <!-- 209/2018 — ATENCIÓN -->
+        <div class="rca-item" style="background:rgba(232,168,42,.05);border:1px solid rgba(232,168,42,.18);border-radius:9px">
+          <div class="rca-top">
+            <div class="rca-id" style="color:var(--gold)">RCA 209/2018 ⚠</div>
+            <div class="rca-desc" style="color:var(--gold);font-weight:600">Bajo cumplimiento — Saneamiento caminos</div>
+            <div class="rca-total">35 comp.</div>
+            <div class="rca-pct" style="color:var(--rust)">35,4%</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:35.4%;background:var(--gold)"></div>
+            <div class="rca-seg" style="width:2.9%;background:var(--rust)" title="1 No Aplica"></div>
+            <div class="rca-seg" style="width:61.7%;background:var(--warm)"></div>
+          </div>
+          <div style="font-size:.64rem;color:var(--gold);margin-top:.3rem;font-weight:600">⚠ 33 compromisos con % promedio solo 35,4% — Obras de saneamiento pendientes</div>
+        </div>
+
+        <!-- 202406001157/2024 -->
+        <div class="rca-item">
+          <div class="rca-top">
+            <div class="rca-id">RCA 2024/1157</div>
+            <div class="rca-desc">RCA Reciente 2024 — 9 vencimientos 2026</div>
+            <div class="rca-total">9 comp.</div>
+            <div class="rca-pct" style="color:var(--sage)">100%</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:100%;background:var(--leaf)"></div>
+          </div>
+        </div>
+
+        <!-- 292/2016 -->
+        <div class="rca-item">
+          <div class="rca-top">
+            <div class="rca-id">RCA 292/2016</div>
+            <div class="rca-desc">5 compromisos activos 2026</div>
+            <div class="rca-total">5 comp.</div>
+            <div class="rca-pct" style="color:var(--gold)">50,0%</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:50%;background:var(--gold)"></div>
+            <div class="rca-seg" style="width:50%;background:var(--warm)"></div>
+          </div>
+        </div>
+
+        <!-- 127/2008 -->
+        <div class="rca-item">
+          <div class="rca-top">
+            <div class="rca-id">RCA 127/2008</div>
+            <div class="rca-desc">4 compromisos con fecha 2026</div>
+            <div class="rca-total">4 comp.</div>
+            <div class="rca-pct" style="color:rgba(12,16,24,.4)">—</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:100%;background:var(--warm)"></div>
+          </div>
+        </div>
+
+        <!-- 118/2011 -->
+        <div class="rca-item">
+          <div class="rca-top">
+            <div class="rca-id">RCA 118/2011</div>
+            <div class="rca-desc">Monitoreo · 1 compromiso vencido Nov 2025</div>
+            <div class="rca-total">1 comp.</div>
+            <div class="rca-pct" style="color:var(--rust)">21,0%</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:21%;background:var(--rust)"></div>
+            <div class="rca-seg" style="width:79%;background:var(--warm)"></div>
+          </div>
+        </div>
+
+        <!-- 52/1998 -->
+        <div class="rca-item">
+          <div class="rca-top">
+            <div class="rca-id">RCA 52/1998</div>
+            <div class="rca-desc">1 compromiso activo 2026</div>
+            <div class="rca-total">1 comp.</div>
+            <div class="rca-pct" style="color:var(--sage)">100%</div>
+          </div>
+          <div class="rca-bar-track">
+            <div class="rca-seg" style="width:100%;background:var(--leaf)"></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="legend" style="margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--border)">
+        <div class="leg-item"><div class="leg-sw" style="background:var(--sage)"></div>Cumple ≥95%</div>
+        <div class="leg-item"><div class="leg-sw" style="background:var(--gold)"></div>Cumple Parcial</div>
+        <div class="leg-item"><div class="leg-sw" style="background:var(--rust)"></div>Bajo cumplimiento</div>
+        <div class="leg-item"><div class="leg-sw" style="background:var(--warm);border:1px solid var(--border)"></div>Sin dato / No Aplica</div>
+      </div>
+    </div>
+
+    <!-- Panel lateral: donut + alertas -->
+    <div style="display:flex;flex-direction:column;gap:1.2rem">
+
+      <!-- Donut estado global período -->
+      <div class="panel">
+        <div class="panel-hd">
+          <div class="panel-title"><span class="ptdot" style="background:var(--fern)"></span>Estado Global 2025–2026</div>
+        </div>
+        <div class="donut-wrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#e8e3d8" stroke-width="20"/>
+            <!-- Cumple 415/422 = 98.3% → 345.4*0.983 = 321.5 -->
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#4a8c5c" stroke-width="20"
+              stroke-dasharray="321.5 326.7" stroke-dashoffset="81.7" stroke-linecap="round"/>
+            <!-- No Aplica 6/422 = 1.4% → 4.6 -->
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#9dbfd4" stroke-width="20"
+              stroke-dasharray="4.6 326.7" stroke-dashoffset="-239.8" stroke-linecap="round"/>
+            <!-- No Verif 1/422 = 0.2% → 0.7 -->
+            <circle cx="70" cy="70" r="52" fill="none" stroke="#e8a82a" stroke-width="20"
+              stroke-dasharray="0.7 326.7" stroke-dashoffset="-244.4" stroke-linecap="round"/>
+            <text x="70" y="64" text-anchor="middle" font-family="Fraunces,serif" font-size="21" font-weight="600" fill="#1a3a28">98,3%</text>
+            <text x="70" y="80" text-anchor="middle" font-family="Syne,sans-serif" font-size="8.5" fill="#6a6a5a" letter-spacing="1">CUMPLE</text>
+          </svg>
+          <div class="ditem-list">
+            <div class="ditem">
+              <div class="ditem-dot" style="background:var(--sage)"></div>
+              <div class="ditem-lbl">Cumple</div>
+              <div class="ditem-bar"><div class="ditem-fill" style="width:98.3%;background:var(--sage)"></div></div>
+              <div class="ditem-val" style="color:var(--moss)">415</div>
+            </div>
+            <div class="ditem">
+              <div class="ditem-dot" style="background:var(--mist)"></div>
+              <div class="ditem-lbl">No Aplica</div>
+              <div class="ditem-bar"><div class="ditem-fill" style="width:1.4%;background:var(--mist)"></div></div>
+              <div class="ditem-val">6</div>
+            </div>
+            <div class="ditem">
+              <div class="ditem-dot" style="background:var(--gold)"></div>
+              <div class="ditem-lbl">No Verificable</div>
+              <div class="ditem-bar"><div class="ditem-fill" style="width:0.2%;background:var(--gold)"></div></div>
+              <div class="ditem-val">1</div>
+            </div>
+            <div class="ditem">
+              <div class="ditem-dot" style="background:var(--rust)"></div>
+              <div class="ditem-lbl">No Cumple</div>
+              <div class="ditem-bar"><div class="ditem-fill" style="width:0%;background:var(--rust)"></div></div>
+              <div class="ditem-val" style="color:var(--sage);font-weight:700">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alertas del período -->
+      <div class="panel">
+        <div class="panel-hd">
+          <div class="panel-title"><span class="ptdot" style="background:var(--gold)"></span>Alertas Período</div>
+        </div>
+        <div class="alert-list">
+          <div class="alert-card warn">
+            <div class="alert-icon">⚠️</div>
+            <div>
+              <div class="alert-title" style="color:var(--gold)">RCA 209/2018 — Bajo cumplimiento</div>
+              <div class="alert-text">% promedio solo <strong>35,4%</strong>. 15 compromisos de obras de saneamiento de caminos con 5% de avance. Requiere revisión urgente con VP.</div>
+            </div>
+          </div>
+          <div class="alert-card warn">
+            <div class="alert-icon">📊</div>
+            <div>
+              <div class="alert-title" style="color:var(--gold)">186 compromisos bajo 100%</div>
+              <div class="alert-text">44,1% del período no alcanza cumplimiento total. Concentrados en RCA 209/2018 y algunos de 880/2008.</div>
+            </div>
+          </div>
+          <div class="alert-card ok">
+            <div class="alert-icon">✅</div>
+            <div>
+              <div class="alert-title" style="color:var(--moss)">Sin No Cumple en el período</div>
+              <div class="alert-text">Ningún compromiso con estado formal de incumplimiento en el período 2025–2026. Gestión activa efectiva.</div>
+            </div>
+          </div>
+          <div class="alert-card info">
+            <div class="alert-icon">📅</div>
+            <div>
+              <div class="alert-title" style="color:var(--steel)">26 vencimientos pendientes 2026</div>
+              <div class="alert-text">RCA 2024/1157: 9 · RCA 16/2021: 5 · RCA 292/2016: 5 · RCA 127/2008: 4 · RCA 880/2008: 2 · Otros: 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SEGUNDA FILA ══ -->
+  <div class="section-heading">
+    <span class="section-label">Análisis por Componente, Área y Prioridad</span>
+    <span class="section-rule"></span>
+  </div>
+  <div class="grid-three">
+
+    <!-- Componentes ambientales -->
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title"><span class="ptdot" style="background:var(--fern)"></span>Componentes Ambientales</div>
+        <span class="panel-tag">Top 10</span>
+      </div>
+      <div class="hbar-list">
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Caract. proyecto/actividad</span><span class="hbar-num">216</span></div><div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--sage)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Medio Ambiente General</span><span class="hbar-num">43</span></div><div class="hbar-track"><div class="hbar-fill" style="width:19.9%;background:var(--fern)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Seguridad y Prev. Riesgos</span><span class="hbar-num">38</span></div><div class="hbar-track"><div class="hbar-fill" style="width:17.6%;background:var(--sky)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Calidad del Aire</span><span class="hbar-num">38</span></div><div class="hbar-track"><div class="hbar-fill" style="width:17.6%;background:var(--slate)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Residuos Sólidos</span><span class="hbar-num">17</span></div><div class="hbar-track"><div class="hbar-fill" style="width:7.9%;background:var(--gold)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Residuos Peligrosos</span><span class="hbar-num">14</span></div><div class="hbar-track"><div class="hbar-fill" style="width:6.5%;background:var(--rust)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Ruidos y Vibraciones</span><span class="hbar-num">13</span></div><div class="hbar-track"><div class="hbar-fill" style="width:6%;background:var(--clay)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Sustancias Peligrosas</span><span class="hbar-num">9</span></div><div class="hbar-track"><div class="hbar-fill" style="width:4.2%;background:var(--amber)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Residuos Líquidos</span><span class="hbar-num">9</span></div><div class="hbar-track"><div class="hbar-fill" style="width:4.2%;background:var(--mist)"></div></div></div>
+        <div class="hbar-row"><div class="hbar-top"><span class="hbar-name">Patrimonio Histórico</span><span class="hbar-num">8</span></div><div class="hbar-track"><div class="hbar-fill" style="width:3.7%;background:var(--moss)"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Área responsable -->
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title"><span class="ptdot" style="background:var(--steel)"></span>Área Responsable</div>
+        <span class="panel-tag">Distribución</span>
+      </div>
+      <div class="hbar-list">
+        <div class="hbar-row">
+          <div class="hbar-top"><span class="hbar-name">Vicepresidencia de Proyectos</span><span class="hbar-num">397</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:100%;background:var(--steel)"></div></div>
+          <div style="font-size:.64rem;color:rgba(12,16,24,.4);margin-top:.1rem">94,1% del total del período</div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-top"><span class="hbar-name">Gerencia Rajo Sewell</span><span class="hbar-num">9</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:2.3%;background:var(--sky)"></div></div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-top"><span class="hbar-name">Gerencia de Servicios</span><span class="hbar-num">5</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:1.3%;background:var(--sage)"></div></div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-top"><span class="hbar-name">Ger. Recursos Mineros y Des.</span><span class="hbar-num">5</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:1.3%;background:var(--gold)"></div></div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-top"><span class="hbar-name">Ger. Sustentabilidad</span><span class="hbar-num">4</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:1%;background:var(--fern)"></div></div>
+        </div>
+        <div class="hbar-row">
+          <div class="hbar-top"><span class="hbar-name">Gerencia GTRH</span><span class="hbar-num">2</span></div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:0.5%;background:var(--mist)"></div></div>
+        </div>
+      </div>
+      <div class="info-box" style="margin-top:1rem">
+        <strong>Concentración VP:</strong> La Vicepresidencia de Proyectos concentra 94,1% de los compromisos del período. La RCA 209/2018 con bajo cumplimiento es 100% responsabilidad de VP.
+      </div>
+    </div>
+
+    <!-- Priorización + Frecuencia -->
+    <div style="display:flex;flex-direction:column;gap:1.2rem">
+      <div class="panel">
+        <div class="panel-hd">
+          <div class="panel-title"><span class="ptdot" style="background:var(--rust)"></span>Nivel de Priorización</div>
+          <span class="panel-tag">Riesgo</span>
+        </div>
+        <div class="prio-grid">
+          <div class="prio-cell" style="background:rgba(196,74,42,.08);border-color:rgba(196,74,42,.2)">
+            <div class="prio-num" style="color:var(--rust)">14</div>
+            <div class="prio-lbl">P1</div>
+          </div>
+          <div class="prio-cell" style="background:rgba(232,168,42,.08);border-color:rgba(232,168,42,.2)">
+            <div class="prio-num" style="color:var(--amber)">44</div>
+            <div class="prio-lbl">P2</div>
+          </div>
+          <div class="prio-cell" style="background:rgba(74,140,92,.08);border-color:rgba(74,140,92,.2)">
+            <div class="prio-num" style="color:var(--sage)">309</div>
+            <div class="prio-lbl">P3</div>
+          </div>
+          <div class="prio-cell" style="background:rgba(42,64,96,.07);border-color:rgba(42,64,96,.15)">
+            <div class="prio-num" style="color:var(--slate)">34</div>
+            <div class="prio-lbl">P4</div>
+          </div>
+          <div class="prio-cell" style="background:rgba(107,159,196,.08);border-color:rgba(107,159,196,.2)">
+            <div class="prio-num" style="color:var(--sky)">21</div>
+            <div class="prio-lbl">P5</div>
+          </div>
+        </div>
+        <div style="font-size:.66rem;color:rgba(12,16,24,.38);margin-top:.75rem;line-height:1.6;padding-top:.65rem;border-top:1px solid var(--border)">
+          P3 domina con 73,2% · 14 compromisos de máxima criticidad P1 en el período
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hd">
+          <div class="panel-title"><span class="ptdot" style="background:var(--sky)"></span>Frecuencia de Monitoreo</div>
+        </div>
+        <div class="freq-wrap">
+          <div class="freq-col">
+            <div class="freq-num">355</div>
+            <div class="freq-bar" style="height:100%;background:var(--sage)"></div>
+            <div class="freq-lbl">Mensual</div>
+          </div>
+          <div class="freq-col">
+            <div class="freq-num">43</div>
+            <div class="freq-bar" style="height:12.1%;background:var(--warm);border:1px solid var(--border)"></div>
+            <div class="freq-lbl">No Aplica</div>
+          </div>
+          <div class="freq-col">
+            <div class="freq-num">15</div>
+            <div class="freq-bar" style="height:4.2%;background:var(--sky)"></div>
+            <div class="freq-lbl">Anual</div>
+          </div>
+          <div class="freq-col">
+            <div class="freq-num">7</div>
+            <div class="freq-bar" style="height:2%;background:var(--gold)"></div>
+            <div class="freq-lbl">Trimestral</div>
+          </div>
+          <div class="freq-col">
+            <div class="freq-num">2</div>
+            <div class="freq-bar" style="height:0.6%;background:var(--mist)"></div>
+            <div class="freq-lbl">Semestral</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CRONOGRAMA DE VENCIMIENTOS ══ -->
+  <div class="section-heading">
+    <span class="section-label">Calendario de Vencimientos 2025–2026</span>
+    <span class="section-rule"></span>
+    <span class="section-note">Fechas con mayor concentración de compromisos</span>
+  </div>
+  <div class="grid-two">
+
+    <!-- Timeline vencimientos -->
+    <div class="panel">
+      <div class="panel-hd">
+        <div class="panel-title"><span class="ptdot" style="background:var(--sky)"></span>Distribución Temporal de Vencimientos</div>
+        <span class="panel-tag">554 fechas activas</span>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item" style="background:rgba(74,140,92,.05);border-color:rgba(74,140,92,.15)">
+          <div class="tl-dot" style="background:var(--sage)"></div>
+          <div class="tl-date">30 Nov 2025</div>
+          <div class="tl-rca">Múltiples RCAs</div>
+          <div class="tl-desc">RCA 44/2021 · 880/2008 · 16/2021 · 209/2018 — Vencimiento masivo</div>
+          <div class="tl-count" style="background:rgba(74,140,92,.12);color:var(--moss)">351</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--sky)"></div>
+          <div class="tl-date">21 Dic 2025</div>
+          <div class="tl-rca">880/2008</div>
+          <div class="tl-desc">Compromisos operacionales Embalse Carén</div>
+          <div class="tl-count" style="background:rgba(107,159,196,.1);color:var(--slate)">13</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--sky)"></div>
+          <div class="tl-date">28 Dic 2025</div>
+          <div class="tl-rca">880/2008</div>
+          <div class="tl-desc">Compromisos cierre año 2025</div>
+          <div class="tl-count" style="background:rgba(107,159,196,.1);color:var(--slate)">12</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--gold)"></div>
+          <div class="tl-date">24 Dic 2025</div>
+          <div class="tl-rca">16/2021</div>
+          <div class="tl-desc">Nuevo Campamento Carén — compromisos construcción</div>
+          <div class="tl-count" style="background:rgba(232,168,42,.1);color:var(--gold)">11</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--amber)"></div>
+          <div class="tl-date">09 Dic 2025</div>
+          <div class="tl-rca">44/2021</div>
+          <div class="tl-desc">7ª–9ª Etapas — monitoreo periódico</div>
+          <div class="tl-count" style="background:rgba(232,168,42,.1);color:var(--gold)">4</div>
+        </div>
+
+        <div style="border-top:2px dashed var(--border);margin:.4rem 0;padding:.4rem 0">
+          <div style="font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(26,58,40,.4);text-align:center">── 2026 ──</div>
+        </div>
+
+        <div class="tl-item" style="background:rgba(42,64,96,.04);border-color:rgba(42,64,96,.1)">
+          <div class="tl-dot" style="background:var(--steel)"></div>
+          <div class="tl-date">30 Mar 2026</div>
+          <div class="tl-rca">Múltiples</div>
+          <div class="tl-desc">RCA 292/2016 · 202406001157 — primer vencimiento masivo 2026</div>
+          <div class="tl-count" style="background:rgba(42,64,96,.08);color:var(--steel)">7</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--slate)"></div>
+          <div class="tl-date">31 May 2026</div>
+          <div class="tl-rca">Múltiples</div>
+          <div class="tl-desc">Compromisos semestrales Q2 2026</div>
+          <div class="tl-count" style="background:rgba(42,64,96,.08);color:var(--steel)">4</div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--slate)"></div>
+          <div class="tl-date">31 Jul 2026</div>
+          <div class="tl-rca">16/2021</div>
+          <div class="tl-desc">Compromisos Campamento Carén Q3 2026</div>
+          <div class="tl-count" style="background:rgba(42,64,96,.08);color:var(--steel)">4</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Distribución % cumplimiento -->
+    <div style="display:flex;flex-direction:column;gap:1.2rem">
+      <div class="panel">
+        <div class="panel-hd">
+          <div class="panel-title"><span class="ptdot" style="background:var(--gold)"></span>Distribución % de Avance</div>
+          <span class="panel-tag">418 compromisos con dato</span>
+        </div>
+        <div class="hist-wrap">
+          <div class="hist-row">
+            <div class="hist-label">100%</div>
+            <div class="hist-track"><div class="hist-fill" style="width:100%;background:var(--sage)"></div></div>
+            <div class="hist-count">232</div>
+          </div>
+          <div class="hist-row">
+            <div class="hist-label">96–99%</div>
+            <div class="hist-track"><div class="hist-fill" style="width:24.6%;background:var(--fern)"></div></div>
+            <div class="hist-count">57</div>
+          </div>
+          <div class="hist-row">
+            <div class="hist-label">90–95%</div>
+            <div class="hist-track"><div class="hist-fill" style="width:11.2%;background:var(--leaf)"></div></div>
+            <div class="hist-count">26</div>
+          </div>
+          <div class="hist-row">
+            <div class="hist-label">80–89%</div>
+            <div class="hist-track"><div class="hist-fill" style="width:4.7%;background:var(--gold)"></div></div>
+            <div class="hist-count">11</div>
+          </div>
+          <div class="hist-row">
+            <div class="hist-label">50–79%</div>
+            <div class="hist-track"><div class="hist-fill" style="width:6.9%;background:var(--amber)"></div></div>
+            <div class="hist-count">16</div>
+          </div>
+          <div class="hist-row">
+            <div class="hist-label">0–49%</div>
+            <div class="hist-track"><div class="hist-fill" style="width:32.3%;background:var(--rust)"></div></div>
+            <div class="hist-count">75</div>
+          </div>
+        </div>
+        <div class="info-box" style="margin-top:1rem">
+          <strong>Nota:</strong> 75 compromisos con avance bajo 50%, concentrados en RCA 209/2018 (obras de saneamiento). Los 232 en 100% corresponden mayoritariamente a compromisos periódicos mensuales al día.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hd">
+          <div class="panel-title"><span class="ptdot" style="background:var(--sage)"></span>Tipo de Cumplimiento</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.65rem">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:.7rem .85rem;background:var(--cream);border-radius:8px">
+            <div>
+              <div style="font-size:.72rem;font-weight:600;color:var(--ink)">Cumplimiento Periódico</div>
+              <div style="font-size:.64rem;color:rgba(12,16,24,.4);margin-top:.1rem">Compromisos recurrentes activos</div>
+            </div>
+            <div style="font-family:'Fraunces',serif;font-size:1.65rem;font-weight:600;color:var(--sage)">379</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:.7rem .85rem;background:var(--cream);border-radius:8px">
+            <div>
+              <div style="font-size:.72rem;font-weight:600;color:var(--ink)">Puntual</div>
+              <div style="font-size:.64rem;color:rgba(12,16,24,.4);margin-top:.1rem">Compromisos de una sola vez</div>
+            </div>
+            <div style="font-family:'Fraunces',serif;font-size:1.65rem;font-weight:600;color:var(--steel)">23</div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:.7rem .85rem;background:var(--cream);border-radius:8px">
+            <div>
+              <div style="font-size:.72rem;font-weight:600;color:var(--ink)">Esporádico</div>
+              <div style="font-size:.64rem;color:rgba(12,16,24,.4);margin-top:.1rem">Según ocurrencia</div>
+            </div>
+            <div style="font-family:'Fraunces',serif;font-size:1.65rem;font-weight:600;color:var(--sky)">20</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-l">Dashboard Gestión Ambiental · División El Teniente · CODELCO Chile · Filtro: Vencimientos 2025–2026 · Fuente: BD SIGEA Consolidada</div>
+  <div class="footer-r">422 compromisos · 9 RCAs · Revisión Enero 2026 · Confidencial</div>
+</footer>
+
+</body>
+</html>
